@@ -1,0 +1,471 @@
+/* Figure Series Learning Platform Styles */
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 100px 0;
+    margin-bottom: 0;
+}
+
+.hero-section h1 {
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-section .lead {
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* Navigation */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.navbar-brand i {
+    margin-right: 10px;
+    color: #ffd700;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffd700 !important;
+}
+
+.nav-link i {
+    margin-right: 8px;
+}
+
+/* Section Management */
+.section {
+    animation: fadeIn 0.5s ease-in;
+    min-height: 500px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Concept Cards */
+.concept-card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-left: 4px solid var(--primary-color);
+}
+
+.concept-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.concept-card .card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.concept-card i {
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+/* Hide all concept icons by default, show only the relevant one */
+.concept-card i {
+    display: none;
+}
+
+.concept-card[data-concept="rotation"] i[data-concept="rotation"],
+.concept-card[data-concept="movement"] i[data-concept="movement"],
+.concept-card[data-concept="addition"] i[data-concept="addition"],
+.concept-card[data-concept="deletion"] i[data-concept="deletion"],
+.concept-card[data-concept="size_change"] i[data-concept="size_change"],
+.concept-card[data-concept="fill_change"] i[data-concept="fill_change"] {
+    display: inline-block;
+}
+
+/* Figure Series Display */
+.figure-series {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.figure-frame {
+    text-align: center;
+    padding: 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    background: white;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.figure-frame:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.figure-frame img {
+    max-width: 100px;
+    max-height: 100px;
+    margin-bottom: 10px;
+}
+
+.figure-frame .frame-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+/* Question Mark Frame */
+.question-frame {
+    border: 3px dashed var(--danger-color) !important;
+    background: #fff5f5;
+}
+
+.question-frame .question-mark {
+    font-size: 4rem;
+    color: var(--danger-color);
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* Options Grid */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.option-card {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.option-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.option-card.selected {
+    border-color: var(--primary-color);
+    background: #e7f3ff;
+}
+
+.option-card.correct {
+    border-color: var(--success-color);
+    background: #d4edda;
+}
+
+.option-card.incorrect {
+    border-color: var(--danger-color);
+    background: #f8d7da;
+}
+
+.option-card img {
+    max-width: 80px;
+    max-height: 80px;
+    margin-bottom: 10px;
+}
+
+.option-label {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+/* Difficulty and Pattern Selectors */
+.difficulty-selector, .pattern-selector {
+    margin: 20px 0;
+}
+
+.difficulty-selector .btn-check:checked + .btn-outline-success {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.difficulty-selector .btn-check:checked + .btn-outline-warning {
+    background-color: var(--warning-color);
+    border-color: var(--warning-color);
+    color: #000;
+}
+
+.difficulty-selector .btn-check:checked + .btn-outline-danger {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.pattern-selector .btn-check:checked + .btn-outline-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Feedback Styles */
+.feedback-container {
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.feedback-correct {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.feedback-incorrect {
+    background: #f8d7da;
+    border: 1px solid #f1c0c7;
+    color: #721c24;
+}
+
+.feedback-icon {
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+/* Practice Stats */
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-left: 4px solid var(--primary-color);
+}
+
+.stat-card h4 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: var(--secondary-color);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Tutorial Styles */
+.tutorial-step {
+    padding: 20px;
+    text-align: center;
+}
+
+.tutorial-step h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.tutorial-frames {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.tutorial-frame {
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    padding: 10px;
+    background: white;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 123, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+}
+
+/* Loading Animation */
+.loading-indicator {
+    padding: 50px;
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 0;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    
+    .figure-series {
+        gap: 10px;
+    }
+    
+    .figure-frame {
+        min-width: 90px;
+    }
+    
+    .figure-frame img {
+        max-width: 70px;
+        max-height: 70px;
+    }
+    
+    .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .option-card img {
+        max-width: 60px;
+        max-height: 60px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-section .lead {
+        font-size: 1.1rem;
+    }
+    
+    .figure-series {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .tutorial-frames {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Animation for correct/incorrect feedback */
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.bounce {
+    animation: bounce 0.6s;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Pattern highlight animations */
+.pattern-highlight {
+    position: relative;
+}
+
+.pattern-highlight::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 3px solid #ffd700;
+    border-radius: 8px;
+    animation: highlightPulse 1.5s infinite;
+}
+
+@keyframes highlightPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+    }
+    
+    .card, .figure-frame, .option-card, .stat-card {
+        background-color: #2d2d2d;
+        border-color: #404040;
+    }
+    
+    .figure-series {
+        background-color: #2d2d2d;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0056b3;
+}
